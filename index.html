@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Versus Tech Gamer | Oficial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #ae52ff; --dark: #050505; --card: #111; --green: #25D366; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { background: var(--dark); color: white; overflow-x: hidden; }
+        header { padding: 20px; display: flex; justify-content: center; background: rgba(0,0,0,0.8); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255,255,255,0.1); position: sticky; top: 0; z-index: 100; }
+        .logo { font-size: 28px; font-weight: 800; color: var(--primary); }
+        .hero { padding: 60px 20px; text-align: center; background: radial-gradient(circle at top, #301050 0%, #050505 70%); }
+        .section-title { text-align: center; padding: 40px 20px 10px; font-size: 32px; font-weight: 800; color: var(--primary); }
+        .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 20px; max-width: 1300px; margin: auto; }
+        .card { background: var(--card); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 20px; text-align: center; transition: 0.3s; }
+        .card:hover { border-color: var(--primary); transform: translateY(-5px); }
+        .card img { width: 100%; height: 180px; object-fit: contain; margin-bottom: 15px; }
+        .card h3 { font-size: 19px; margin-bottom: 10px; height: 50px; display: flex; align-items: center; justify-content: center; }
+        .entrada { color: var(--primary); font-weight: 700; font-size: 16px; }
+        .parcela { font-size: 22px; font-weight: 800; display: block; margin: 5px 0 15px; }
+        .btn-whats { display: block; background: var(--green); color: white; text-decoration: none; padding: 12px; border-radius: 12px; font-weight: 700; }
+        .simulador { padding: 60px 20px; background: #080808; }
+        .sim-box { max-width: 500px; margin: auto; background: #111; padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); }
+        .sim-box select, .sim-box input { width: 100%; padding: 12px; margin-top: 15px; border-radius: 10px; border: 1px solid #333; background: #000; color: white; }
+        .btn-sim { width: 100%; padding: 15px; margin-top: 20px; border: none; border-radius: 10px; background: var(--primary); color: white; font-weight: 700; cursor: pointer; }
+        .res-sim { margin-top: 20px; text-align: center; font-size: 24px; font-weight: 800; color: var(--green); }
+        footer { padding: 40px; text-align: center; opacity: 0.5; font-size: 14px; }
+    </style>
+</head>
+<body>
+<header><div class="logo">Versus Tech Gamer</div></header>
+<section class="hero">
+    <h1>Catálogo Premium</h1>
+    <p>iPhones e Consoles - Parcelamento no Boleto.</p>
+</section>
+<div id="catalogo-content"></div>
+<section class="simulador">
+    <h2 class="section-title">Simulador de Parcelas</h2>
+    <div class="sim-box">
+        <select id="sim-aparelho"><option value="">Selecione o aparelho...</option></select>
+        <input type="number" id="sim-entrada" placeholder="Valor de entrada (R$)">
+        <input type="number" id="sim-parcelas" placeholder="Número de parcelas (Até 18x)">
+        <button class="btn-sim" onclick="calcular()">Calcular Agora</button>
+        <div class="res-sim" id="resultado"></div>
+    </div>
+</section>
+<footer>@versustechgamer | Versus Tech Gamer © 2026</footer>
+<script>
+    const whatsapp = "5511944967694";
+    const data = {
+        "Linha iPhone 14": [
+            { n: "iPhone 14", e: 250, p: 210, v: 3610, img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-finish-select-202209-6-1inch-blue" },
+            { n: "iPhone 14 Pro", e: 375, p: 250, v: 4375, img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-pro-finish-select-202209-6-1inch-deeppurple" },
+            { n: "iPhone 14 Pro Max", e: 400, p: 280, v: 4880, img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-pro-finish-select-202209-6-7inch-gold" }
+        ],
+        "Linha iPhone 15": [
+            { n: "iPhone 15", e: 250, p: 260, v: 4410, img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-finish-select-202309-6-1inch-blue" },
+            { n: "iPhone 15 Plus", e: 300, p: 290, v: 4940, img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-finish-select-202309-6-7inch-pink" },
+            { n: "iPhone 15 Pro", e: 400, p: 380, v: 6480, img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-1inch-naturaltitanium" },
+            { n: "iPhone 15 Pro Max", e: 500, p: 420, v: 7220, img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-7inch-blacktitanium" }
+        ],
+        "Linha iPhone 16": [
+            { n: "iPhone 16", e: 500, p: 320, v: 5620, img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-finish-select-202409-6-1inch-ultramarine" },
+            { n: "iPhone 16 Pro", e: 800, p: 470, v: 8320, img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-pro-finish-select-202409-6-1inch-deserttitanium" },
+            { n: "iPhone 16 Pro Max", e: 1000, p: 550, v: 9800, img: "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-16-pro-finish-select-202409-6-9inch-naturaltitanium" }
+        ],
+        "Linha iPhone 17": [
+            { n: "iPhone 17", e: 500, p: 465, v: 7940, img: "https://img.freepik.com/premium-photo/modern-smartphone-design_23-2150763025.jpg" },
+            { n: "iPhone 17 Air", e: 700, p: 610, v: 10460, img: "https://img.freepik.com/free-photo/frameless-smartphone-mockup_1310-811.jpg" },
+            { n: "iPhone 17 Pro", e: 1000, p: 665, v: 11640, img: "https://img.freepik.com/free-photo/elegant-smartphone-composition_23-2149432152.jpg" },
+            { n: "iPhone 17 Pro Max", e: 1350, p: 715, v: 12790, img: "https://img.freepik.com/premium-photo/front-view-generic-smartphone_112693-40.jpg" }
+        ],
+        "Consoles": [
+            { n: "PlayStation 5 Slim 1TB", e: 300, p: 265, v: 4540, img: "https://gmedia.playstation.com/is/image/SIEPDC/ps5-slim-disc-console-featured-hardware-image-block-01-en-24nov23" },
+            { n: "Xbox Series X", e: 300, p: 265, v: 4540, img: "https://assets.xboxservices.com/assets/fb/d2/fbd2a5c1-bc47-4f04-88e1-946156d5ad95.png" }
+        ]
+    };
+    const container = document.getElementById('catalogo-content');
+    const select = document.getElementById('sim-aparelho');
+    for (let linha in data) {
+        container.innerHTML += `<h2 class="section-title">\${linha}</h2><section class="products" id="\${linha.replace(/\s+/g, '-')}"></section>`;
+        const grid = document.getElementById(linha.replace(/\s+/g, '-'));
+        data[linha].forEach(item => {
+            grid.innerHTML += `
+                <div class="card">
+                    <img src="\${item.img}" alt="\${item.n}">
+                    <h3>\${item.n}</h3>
+                    <p class="entrada">Entrada R$ \${item.e}</p>
+                    <span class="parcela">16x R$ \${item.p}</span>
+                    <a href="https://wa.me/\${whatsapp}?text=Olá, tenho interesse no \${item.n} com entrada de R$\${item.e}. Vi no catálogo." target="_blank" class="btn-whats">Pedir no WhatsApp</a>
+                </div>`;
+            select.innerHTML += `<option value="\${item.v}">\${item.n}</option>`;
+        });
+    }
+    function calcular() {
+        const total = Number(select.value);
+        const entrada = Number(document.getElementById('sim-entrada').value);
+        const parcelas = Number(document.getElementById('sim-parcelas').value);
+        const res = document.getElementById('resultado');
+        if (!total || !parcelas || parcelas > 18) {
+            res.innerHTML = "Dados inválidos";
+            return;
+        }
+        const mensal = ((total - entrada) / parcelas) + 12.49;
+        res.innerHTML = parcelas + 'x de R$ ' + mensal.toFixed(2);
+    }
+</script>
+</body>
+</html>
